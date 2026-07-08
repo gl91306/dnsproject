@@ -46,7 +46,7 @@ def parse_record(reader):
 
 
 from io import BytesIO
-from part_2 import parse_header, parse_question, decode_name
+from part2 import parse_header, parse_question, decode_name
 
 
 def parse_dns_packet(data):
