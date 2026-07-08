@@ -1,4 +1,4 @@
-from part_1 import build_query, DNSQuestion, DNSHeader
+from part1 import build_query, DNSQuestion, DNSHeader
 from dataclasses import dataclass
 
 

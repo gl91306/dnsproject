@@ -1,7 +1,7 @@
-from part_1 import header_to_bytes, question_to_bytes, encode_dns_name
-from part_2 import DNSHeader, DNSQuestion, DNSRecord, DNSPacket
-from part_2 import decode_name, parse_header, parse_question, parse_dns_packet
-from part_2 import ip_to_string
+from part1 import header_to_bytes, question_to_bytes, encode_dns_name
+from part2 import DNSHeader, DNSQuestion, DNSRecord, DNSPacket
+from part2 import decode_name, parse_header, parse_question, parse_dns_packet
+from part2 import ip_to_string
 TYPE_A = 1
 CLASS_IN = 1
 import random
