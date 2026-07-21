@@ -118,10 +118,10 @@ def lookup_domain(domain_name):
     return ip_to_string(response.answers[0].data)
 
 # testing
-print(lookup_domain("example.com"))
-print(lookup_domain("recurse.com"))
-print(lookup_domain("metafilter.com"))
+#print(lookup_domain("example.com"))
+#print(lookup_domain("recurse.com"))
+#print(lookup_domain("metafilter.com"))
 # this has a bug because of the record type but we will fix in part 3
-print(lookup_domain("www.facebook.com"))
+#print(lookup_domain("www.facebook.com"))
 # in the example this shouldent work but they changed it so it works not
-print(lookup_domain("www.metafilter.com"))
+#print(lookup_domain("www.metafilter.com"))
