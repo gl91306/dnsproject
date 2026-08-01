@@ -173,7 +173,7 @@ def send_query(server, domain_name, record_type):
     query = build_query(domain_name, record_type)
 
     with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as sock:
-        sock.settimeout(5)
+        sock.settimeout(15)
 
         sock.sendto(query, (server, 53))
 
