@@ -24,7 +24,7 @@ from phase3part1 import (
 )
 
 DEFAULT_HOST = "127.0.0.1"
-DEFAULT_PORT = 5300
+DEFAULT_PORT = 53
 DEFAULT_TTL = 300
 MAX_PACKET_SIZE = 4096
 
@@ -208,15 +208,32 @@ def answer_query(query_data):
 
 def run_server(host=DEFAULT_HOST, port=DEFAULT_PORT):
     with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as server_socket:
+        # Prevent Windows from crashing on ICMP Port Unreachable messages
+        if sys.platform == "win32":
+            try:
+                SIO_UDP_CONNRESET = 0x9800000C
+                server_socket.ioctl(SIO_UDP_CONNRESET, False)
+            except Exception:
+                pass  # best-effort; not critical for server operation
+
         server_socket.bind((host, port))
         print(f"DNS server listening on {host}:{port}")
         print(f"Test with: dig @{host} -p {port} example.com")
 
         while True:
-            query_data, client_address = server_socket.recvfrom(MAX_PACKET_SIZE)
+            try:
+                query_data, client_address = server_socket.recvfrom(MAX_PACKET_SIZE)
+            except ConnectionResetError:
+                # Client closed the socket before receiving response; skip and keep running
+                continue
+
             print(f"\nRequest from {client_address[0]}:{client_address[1]}")
-            response_data = answer_query(query_data)
-            server_socket.sendto(response_data, client_address)
+            
+            try:
+                response_data = answer_query(query_data)
+                server_socket.sendto(response_data, client_address)
+            except Exception as e:
+                print(f"Error handling request from {client_address}: {e}")
 
 
 def main():

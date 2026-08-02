@@ -387,6 +387,9 @@ def resolve(domain_name, record_type, _depth=0, _visited=None):
 
         response = send_query(nameserver, domain_name, record_type)
 
+        # cache everything learned from this response so later hops skip root/TLD
+        cache_store(response.answers + response.authorities + response.additionals)
+
         answers = get_answers(response, record_type)
         if answers:
             return answers
@@ -394,6 +397,11 @@ def resolve(domain_name, record_type, _depth=0, _visited=None):
         # An alias must be resolved using the originally requested type.
         cname = get_cname(response)
         if cname:
+            # if the same response already includes A records for the cname target,
+            # return them directly without starting a new resolution cycle
+            inline = [r.data for r in response.answers if r.name.lower() == cname.lower().encode() and r.type_ == record_type]
+            if inline:
+                return inline
             return resolve(cname, record_type, _depth=_depth + 1, _visited=_visited)
 
         # Prefer glue records when the referral supplies one directly.
