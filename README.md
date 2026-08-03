@@ -1,18 +1,10 @@
+# DNSProject
 Team Group 7
 
 Members:
 - Geo Lalu
 - Alisher Nurmatov
-
-
-  _____  _                       ____             
- |  __ \| |                     / __ \            
- | |__) | |__   __ _ ___  ___  | |  | |_ __   ___ 
- |  ___/| '_ \ / _` / __|/ _ \ | |  | | '_ \ / _ \
- | |    | | | | (_| \__ \  __/ | |__| | | | |  __/
- |_|    |_| |_|\__,_|___/\___|  \____/|_| |_|\___|
-                                                  
-phase 1 - test cases and results:
+## Phase 1 - test cases and results:
 
 how it works:
   resolver.py walks root -> TLD -> authoritative server using only socket
@@ -176,18 +168,10 @@ pass - walked Amazon's own nameservers (205.251.193.x).
 
 ################################################################
 
-  _____  _                      _______            
- |  __ \| |                    |__   __|           
- | |__) | |__   __ _ ___  ___     | |_      _____  
- |  ___/| '_ \ / _` / __|/ _ \    | \ \ /\ / / _ \ 
- | |    | | | | (_| \__ \  __/    | |\ V  V / (_) |
- |_|    |_| |_|\__,_|___/\___|    |_| \_/\_/ \___/ 
-                                                   
-Test Cases and Results:                                                  
-
-phase 2 - add caching
+## Phase 2 - add caching
 
 how it works:
+
   dict cache keyed by (name, type) storing (data, expiry_timestamp).
   ns records accumulate as a list per zone. all records from every response
   are cached (answers, authorities, additionals).
@@ -268,14 +252,7 @@ skipped the root query and jumped to the TLD directly (2 queries instead of 3).
                                             
 ################################################################
 
-  _____  _                      _______ _                   
- |  __ \| |                    |__   __| |                  
- | |__) | |__   __ _ ___  ___     | |  | |__  _ __ ___  ___ 
- |  ___/| '_ \ / _` / __|/ _ \    | |  | '_ \| '__/ _ \/ _ \
- | |    | | | | (_| \__ \  __/    | |  | | | | | |  __/  __/
- |_|    |_| |_|\__,_|___/\___|    |_|  |_| |_|_|  \___|\___|
-                                                            
-Test Cases and Results:                                                  
+## Phase 3 - support other record types + udp server                                              
                                                             
 phase 3 part 1 - support other record types by name
 
@@ -728,7 +705,7 @@ pass - rejected the unsupported record type before sending a DNS query and displ
 
 ----------------------------------------------
 
-phase 3 part 2 - turning our resolver into a DNS server
+## Phase 3 part 2 - turning our resolver into a DNS server
 
 how it works:
   Rather than run our current "toy" resolvers as command line programs, phase3part2.py wraps the existing Phase 3 Part 1 iterative resolver   inside a UDP server that listens for DNS requests on a local port. Incoming DNS queries are parsed, resolved using the existing resolver, encoded back into DNS wire format, and returned to the requesting client
@@ -1286,3 +1263,5 @@ resolver by implementing a UDP DNS server that listens on a local port,
 accepts standard DNS queries, invokes the existing iterative resolver, and
 returns properly formatted DNS responses. The same dig command that fails
 against the baseline succeeds with the Phase 3 Part 2 implementation.
+
+note: there was a windows only bug on the phase 2 resolver, but it was fixed by ignoring a network error that stopped the whole program
